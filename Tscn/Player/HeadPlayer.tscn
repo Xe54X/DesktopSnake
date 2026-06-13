@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://btxa4xm37373d"]
+
+[ext_resource type="Script" uid="uid://tuo6lr6vfs14" path="res://Script/BaseScript/BasePlayer.gd" id="1_kij18"]
+[ext_resource type="Texture2D" uid="uid://dn2yrymac0ars" path="res://Sptire/Player/Green.png" id="2_2poo7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h3daw"]
+atlas = ExtResource("2_2poo7")
+region = Rect2(32, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8vyn6"]
+atlas = ExtResource("2_2poo7")
+region = Rect2(16, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7uqms"]
+atlas = ExtResource("2_2poo7")
+region = Rect2(32, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lyalc"]
+atlas = ExtResource("2_2poo7")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ld328"]
+atlas = ExtResource("2_2poo7")
+region = Rect2(0, 32, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fmyv3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h3daw")
+}],
+"loop": false,
+"name": &"BodyCorner",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8vyn6")
+}],
+"loop": false,
+"name": &"BodyHorizontal",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7uqms")
+}],
+"loop": false,
+"name": &"BodyVertical",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lyalc")
+}],
+"loop": false,
+"name": &"Head",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ld328")
+}],
+"loop": false,
+"name": &"Tail",
+"speed": 0.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kij18"]
+size = Vector2(11, 14)
+
+[node name="HeadPlayer" type="CharacterBody2D" unique_id=1730415425]
+collision_layer = 3
+collision_mask = 3
+script = ExtResource("1_kij18")
+
+[node name="SpriteGreenHead" type="AnimatedSprite2D" parent="." unique_id=1937157685]
+sprite_frames = SubResource("SpriteFrames_fmyv3")
+animation = &"Head"
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=465365197]
+position = Vector2(-0.5, 0)
+shape = SubResource("RectangleShape2D_kij18")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1172930720]
+zoom = Vector2(5.45, 5.45)

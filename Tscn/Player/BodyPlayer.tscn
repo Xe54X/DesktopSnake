@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://cq3p3qddnosg4"]
+
+[ext_resource type="Texture2D" uid="uid://dn2yrymac0ars" path="res://Sptire/Player/Green.png" id="1_p1h1x"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p1h1x"]
+atlas = ExtResource("1_p1h1x")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7qiob"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p1h1x")
+}],
+"loop": false,
+"name": &"Body",
+"speed": 0.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_efhv0"]
+size = Vector2(10, 10)
+
+[node name="BodyPlayer" type="CharacterBody2D" unique_id=594414171]
+collision_layer = 0
+collision_mask = 0
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1286717425]
+sprite_frames = SubResource("SpriteFrames_7qiob")
+animation = &"Body"
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=620202543]
+shape = SubResource("RectangleShape2D_efhv0")

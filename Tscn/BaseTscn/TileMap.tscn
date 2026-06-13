@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://bmppjsld6ngvl"]
+
+[ext_resource type="Texture2D" uid="uid://ccukv5670qe5i" path="res://Sptire/Tile.png" id="1_cp6qo"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_cp6qo"]
+texture = ExtResource("1_cp6qo")
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSet" id="TileSet_wfwer"]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_cp6qo")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wfwer"]
+texture = ExtResource("1_cp6qo")
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_fj44p"]
+sources/0 = SubResource("TileSetAtlasSource_wfwer")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fj44p"]
+texture = ExtResource("1_cp6qo")
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSet" id="TileSet_bdnss"]
+physics_layer_0/collision_layer = 2
+physics_layer_0/collision_mask = 2
+sources/0 = SubResource("TileSetAtlasSource_fj44p")
+
+[node name="TileMap" type="Node2D" unique_id=1568749207]
+
+[node name="Barrier" type="TileMapLayer" parent="." unique_id=946698938]
+z_index = 1000
+tile_set = SubResource("TileSet_wfwer")
+
+[node name="Floor" type="TileMapLayer" parent="." unique_id=190184353]
+tile_set = SubResource("TileSet_fj44p")
+
+[node name="Wall" type="TileMapLayer" parent="." unique_id=835282524]
+z_index = 1000
+tile_set = SubResource("TileSet_bdnss")
