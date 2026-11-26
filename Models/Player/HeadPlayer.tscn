@@ -4,8 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://cq3p3qddnosg4" path="res://Models/Player/BodyPlayer.tscn" id="2_euwwb"]
 [ext_resource type="Texture2D" uid="uid://byhsya5217c5o" path="res://Sptire/Player/Player.png" id="2_metdf"]
 [ext_resource type="PackedScene" uid="uid://362801vdr8au" path="res://Models/Player/TailPlayer.tscn" id="3_f2bs0"]
-[ext_resource type="Script" uid="uid://b7e8lwnxbidpr" path="res://Script/Color/SColor.gd" id="4_aygfe"]
-[ext_resource type="Script" uid="uid://6mwosreys8a7" path="res://Script/Color/ColorOptions.gd" id="4_o0j2g"]
+[ext_resource type="PackedScene" uid="uid://c3skekg3ijep2" path="res://Windows/Settings.tscn" id="5_euwwb"]
+[ext_resource type="PackedScene" uid="uid://dwlomfsd7kxfj" path="res://Windows/PauseMenu.tscn" id="7_f2bs0"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0ii80"]
 atlas = ExtResource("2_metdf")
@@ -22,10 +22,12 @@ size = Vector2(10, 14)
 collision_layer = 3
 collision_mask = 3
 script = ExtResource("1_aygfe")
+body_segment_count = 20
 body_scene = ExtResource("2_euwwb")
 tail_scene = ExtResource("3_f2bs0")
-left = &"MoveLeft"
-right = &"MoveRight"
+move_left = &"MoveLeft"
+move_right = &"MoveRight"
+rotate_action = &"Rotate"
 
 [node name="Head" type="Sprite2D" parent="." unique_id=908670379]
 texture = SubResource("AtlasTexture_0ii80")
@@ -37,42 +39,8 @@ texture = SubResource("AtlasTexture_ynehs")
 position = Vector2(-1, 0)
 shape = SubResource("RectangleShape2D_kij18")
 
-[node name="Node" type="Node" parent="." unique_id=18117839]
+[node name="Windows" type="Node" parent="." unique_id=18117839]
 
-[node name="ColorOptions" type="CanvasLayer" parent="Node" unique_id=919057431]
-script = ExtResource("4_o0j2g")
+[node name="Settings" parent="Windows" unique_id=536111138 instance=ExtResource("5_euwwb")]
 
-[node name="ColorRect" type="ColorRect" parent="Node/ColorOptions" unique_id=1163807875]
-visible = false
-anchors_preset = -1
-anchor_left = 0.081
-anchor_top = 0.076000005
-anchor_right = 0.5
-anchor_bottom = 0.63100004
-offset_left = -0.31199646
-offset_top = -0.24800491
-offset_bottom = 0.111968994
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.5211406, 0.5211406, 0.5211405, 1)
-
-[node name="ColorPicker" type="ColorPicker" parent="Node/ColorOptions/ColorRect" unique_id=1810208193]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -149.0
-offset_top = -149.5
-offset_right = 149.0
-offset_bottom = 149.5
-grow_horizontal = 2
-grow_vertical = 2
-edit_alpha = false
-edit_intensity = false
-sampler_visible = false
-color_modes_visible = false
-sliders_visible = false
-presets_visible = false
-script = ExtResource("4_aygfe")
+[node name="PauseMenu" parent="Windows" unique_id=1634299887 instance=ExtResource("7_f2bs0")]

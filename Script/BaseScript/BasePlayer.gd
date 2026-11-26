@@ -6,6 +6,7 @@ class_name Player
 @export var speed: float = 100.0
 @export var rotation_speed: float = 3.0
 @export var rotation_acceleration: float = 5.0
+@export var auto_rotate_speed: float = 2.0  # Скорость вращения при потере фокуса или включённом Rotate
 
 @export_group("Body")
 @export var body_segment_count: int = 5
@@ -14,8 +15,9 @@ class_name Player
 @export var initial_tint: Color = Color.WHITE
 
 @export_group("Input")
-@export_custom(PROPERTY_HINT_INPUT_NAME, "") var left: StringName = &""
-@export_custom(PROPERTY_HINT_INPUT_NAME, "") var right: StringName = &""
+@export_custom(PROPERTY_HINT_INPUT_NAME, "") var move_left: StringName = &""
+@export_custom(PROPERTY_HINT_INPUT_NAME, "") var move_right: StringName = &""
+@export_custom(PROPERTY_HINT_INPUT_NAME, "") var rotate_action: StringName = &"" # Экшен для переключения вращения
 
 #===================================#
 const MAX_HISTORY: int = 1000
@@ -23,17 +25,39 @@ const HISTORY_MIN_STEP: float = 0.5
 const SEGMENT_LENGTH: float = 8.0
 
 var current_rotation_input: float = 0.0
-var base_z_index: int = 10        # ← теперь обычная переменная
+var base_z_index: int = 10
 var position_history: Array[Dictionary] = []
 var body_segments: Array[CharacterBody2D] = []
 var tail_segment: CharacterBody2D = null
 var is_head_colliding: bool = false
 var current_tint: Color = Color.WHITE
+var is_window_focused: bool = true  # Флаг фокуса окна
+var manual_rotate_enabled: bool = false  # Флаг ручного вращения (переключатель)
 
 #===================================#
 func _ready():
 	z_index = base_z_index + body_segment_count + 2
 	call_deferred("create_segments")
+	
+	if Global:
+		Global.window_focus_changed.connect(_on_window_focus_changed)
+
+# Отслеживание фокуса на уровне приложения (надёжнее для borderless)
+func _notification(what: int) -> void:
+	match what:
+		NOTIFICATION_APPLICATION_FOCUS_IN:
+			is_window_focused = true
+		NOTIFICATION_APPLICATION_FOCUS_OUT:
+			is_window_focused = false
+
+func _on_window_focus_changed(focused: bool) -> void:
+	is_window_focused = focused
+
+#===================================#
+func _input(event: InputEvent) -> void:
+	# Переключаем ручное вращение при нажатии кнопки Rotate
+	if event.is_action_pressed(rotate_action):
+		manual_rotate_enabled = not manual_rotate_enabled
 
 #===================================#
 func create_segments():
@@ -77,9 +101,22 @@ func create_segments():
 
 
 func _physics_process(delta: float) -> void:
-	var target_input: float = Input.get_axis(left, right)
-	current_rotation_input = move_toward(current_rotation_input, target_input, rotation_acceleration * delta)
-	rotation += current_rotation_input * rotation_speed * delta
+	# --- ЛОГИКА УПРАВЛЕНИЯ И ВРАЩЕНИЯ ---
+	
+	# Вращаемся, если окно не в фокусе ИЛИ включён ручной режим
+	var force_rotate: bool = not is_window_focused or manual_rotate_enabled
+	
+	if force_rotate:
+		# Принудительное вращение по часовой стрелке (ввод игнорируется)
+		current_rotation_input = 0.0
+		rotation += auto_rotate_speed * delta
+	else:
+		# Обычное управление
+		var target_input: float = Input.get_axis(move_left, move_right)
+		current_rotation_input = move_toward(current_rotation_input, target_input, rotation_acceleration * delta)
+		rotation += current_rotation_input * rotation_speed * delta
+	
+	# --- ДВИЖЕНИЕ ---
 	velocity = Vector2.RIGHT.rotated(rotation) * speed
 	move_and_slide()
 	
@@ -87,6 +124,7 @@ func _physics_process(delta: float) -> void:
 	if is_head_colliding:
 		velocity = Vector2.ZERO
 
+	# --- ИСТОРИЯ ПОЗИЦИЙ ---
 	if velocity.length() > 1.0:
 		position_history.insert(0, {"pos": position, "rot": rotation})
 		if position_history.size() > MAX_HISTORY:

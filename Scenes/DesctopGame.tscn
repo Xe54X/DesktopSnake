@@ -12,5 +12,5 @@ grow_vertical = 2
 
 [node name="HeadPlayer" parent="." unique_id=1730415425 instance=ExtResource("1_qy2pg")]
 z_index = 1
-position = Vector2(427, 201)
-body_segment_count = 63
+position = Vector2(1014, 376)
+auto_rotate_speed = 3.0
