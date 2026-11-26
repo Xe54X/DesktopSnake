@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cq3p3qddnosg4"]
+
+[ext_resource type="Texture2D" uid="uid://byhsya5217c5o" path="res://Sptire/Player/Player.png" id="1_p1h1x"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0ii80"]
+atlas = ExtResource("1_p1h1x")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_efhv0"]
+size = Vector2(10, 10)
+
+[node name="BodyPlayer" type="CharacterBody2D" unique_id=594414171]
+collision_layer = 0
+collision_mask = 0
+
+[node name="Body" type="Sprite2D" parent="." unique_id=376288447]
+texture = SubResource("AtlasTexture_0ii80")
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=620202543]
+shape = SubResource("RectangleShape2D_efhv0")

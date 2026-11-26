@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://ukwxj6qtdker"]
+
+[ext_resource type="PackedScene" uid="uid://pi6iwdij6uia" path="res://Models/Base/BaseItem.tscn" id="1_sxarh"]
+[ext_resource type="Texture2D" uid="uid://dihoxgbsyrhdf" path="res://Sptire/Item/Snak.png" id="2_8n1oq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gsp3e"]
+atlas = ExtResource("2_8n1oq")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_amvdf"]
+atlas = ExtResource("2_8n1oq")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bu7n8"]
+atlas = ExtResource("2_8n1oq")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1taaa"]
+atlas = ExtResource("2_8n1oq")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tb67r"]
+atlas = ExtResource("2_8n1oq")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wt8qc"]
+atlas = ExtResource("2_8n1oq")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_grw5w"]
+atlas = ExtResource("2_8n1oq")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xtygb"]
+atlas = ExtResource("2_8n1oq")
+region = Rect2(112, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_41e3t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gsp3e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_amvdf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bu7n8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1taaa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tb67r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wt8qc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_grw5w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xtygb")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 6.0
+}]
+
+[node name="Snak" unique_id=111965101 instance=ExtResource("1_sxarh")]
+script = null
+
+[node name="Collision" parent="." index="0" unique_id=1785032264]
+position = Vector2(-0.5, -0.5)
+
+[node name="Sprite" parent="." index="1" unique_id=1647873507]
+sprite_frames = SubResource("SpriteFrames_41e3t")
+animation = &"Idle"
+autoplay = "Idle"
+frame_progress = 0.13956107

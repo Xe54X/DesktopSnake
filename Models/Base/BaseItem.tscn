@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://pi6iwdij6uia"]
+
+[ext_resource type="Script" uid="uid://ellr4giyv0h8" path="res://Script/BaseScript/BaseItem.gd" id="1_ox86p"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0dg4h"]
+size = Vector2(16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ox86p"]
+
+[node name="BaseItem" type="Node2D" unique_id=2126076041]
+script = ExtResource("1_ox86p")
+
+[node name="Collision" type="Area2D" parent="." unique_id=1785032264]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collision" unique_id=1020371362]
+shape = SubResource("RectangleShape2D_0dg4h")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1647873507]
+sprite_frames = SubResource("SpriteFrames_ox86p")
