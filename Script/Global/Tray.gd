@@ -1,16 +1,11 @@
 extends Node
 
+# Сигнал, который сообщает главной сцене, что нужно открыть настройки
+signal settings_requested
+
 var is_game_hidden: bool = false
 
 func _ready() -> void:
-	# Попытка скрыть иконку с панели задач (если поддерживается в вашей сборке Godot 4.7)
-	# Это не скроет окно, но может убрать иконку.
-	# Если метод вызовет ошибку, закомментируйте эти строки.
-	if DisplayServer.has_method("window_set_flag"):
-		# Флаг SKIP_TASKBAR может отсутствовать в вашей версии.
-		# В некоторых сборках он есть как константа.
-		pass 
-
 	var icon_image = preload("res://Sptire/Icon/Tray.png").get_image()
 	NativeTray.init_tray("SSSnaks", icon_image)
 	
@@ -37,10 +32,14 @@ func _on_window_close_requested() -> void:
 
 func _on_menu_item_selected(id: int) -> void:
 	match id:
-		1:
+		1: # "Показать игру"
 			is_game_hidden = false
 			NativeTray.show_window()
-		2:
-			print("Открыть настройки")
-		3:
+		2: # "Настройки"
+			# Показываем окно игры (чтобы настройки было видно)
+			is_game_hidden = false
+			NativeTray.show_window()
+			# Отправляем сигнал главной сцене
+			emit_signal("settings_requested")
+		3: # "Выход"
 			get_tree().quit()

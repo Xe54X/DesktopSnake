@@ -6,7 +6,7 @@ class_name Player
 @export var speed: float = 100.0
 @export var rotation_speed: float = 3.0
 @export var rotation_acceleration: float = 5.0
-@export var auto_rotate_speed: float = 2.0  # Скорость вращения при потере фокуса или включённом Rotate
+@export var auto_rotate_speed: float = 2.0
 
 @export_group("Body")
 @export var body_segment_count: int = 5
@@ -17,7 +17,7 @@ class_name Player
 @export_group("Input")
 @export_custom(PROPERTY_HINT_INPUT_NAME, "") var move_left: StringName = &""
 @export_custom(PROPERTY_HINT_INPUT_NAME, "") var move_right: StringName = &""
-@export_custom(PROPERTY_HINT_INPUT_NAME, "") var rotate_action: StringName = &"" # Экшен для переключения вращения
+@export_custom(PROPERTY_HINT_INPUT_NAME, "") var rotate_action: StringName = &""
 
 #===================================#
 const MAX_HISTORY: int = 1000
