@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://1d5dtdgg12s3"
-path="res://.godot/imported/icon.svg-b7c0207650f401610e5b308b902eceaa.ctex"
+uid="uid://esp1ty2gsq5y"
+path="res://.godot/imported/Tray.png-5aea7d1d0f93b223f777458a4f11b26c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Script/Icon/icon.svg"
-dest_files=["res://.godot/imported/icon.svg-b7c0207650f401610e5b308b902eceaa.ctex"]
+source_file="res://Sptire/Icon/Tray.png"
+dest_files=["res://.godot/imported/Tray.png-5aea7d1d0f93b223f777458a4f11b26c.ctex"]
 
 [params]
 
@@ -38,6 +38,3 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
-svg/scale=1.0
-editor/scale_with_editor_scale=false
-editor/convert_colors_with_editor_theme=false

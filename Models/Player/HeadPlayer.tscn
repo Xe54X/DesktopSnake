@@ -5,7 +5,6 @@
 [ext_resource type="Texture2D" uid="uid://byhsya5217c5o" path="res://Sptire/Player/Player.png" id="2_metdf"]
 [ext_resource type="PackedScene" uid="uid://362801vdr8au" path="res://Models/Player/TailPlayer.tscn" id="3_f2bs0"]
 [ext_resource type="PackedScene" uid="uid://c3skekg3ijep2" path="res://Windows/Settings.tscn" id="5_euwwb"]
-[ext_resource type="PackedScene" uid="uid://dwlomfsd7kxfj" path="res://Windows/PauseMenu.tscn" id="7_f2bs0"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0ii80"]
 atlas = ExtResource("2_metdf")
@@ -42,5 +41,3 @@ shape = SubResource("RectangleShape2D_kij18")
 [node name="Windows" type="Node" parent="." unique_id=18117839]
 
 [node name="Settings" parent="Windows" unique_id=536111138 instance=ExtResource("5_euwwb")]
-
-[node name="PauseMenu" parent="Windows" unique_id=1634299887 instance=ExtResource("7_f2bs0")]
