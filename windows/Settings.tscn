@@ -2,7 +2,64 @@
 
 [ext_resource type="Script" uid="uid://qv86jg78tbev" path="res://scripts/Windows/Settings.gd" id="1_7fa11"]
 [ext_resource type="Script" uid="uid://3ygbw3nvbo5g" path="res://scripts/Color/SnakeColor.gd" id="2_d8pm5"]
-[ext_resource type="Theme" uid="uid://crwjpa224yen6" path="res://theme/fonts.tres" id="2_erl3v"]
+[ext_resource type="Theme" uid="uid://crwjpa224yen6" path="res://theme/Fonts.tres" id="2_erl3v"]
+[ext_resource type="Theme" uid="uid://bfpokvk108bme" path="res://theme/Buttons.tres" id="3_sqb1x"]
+[ext_resource type="Theme" uid="uid://bp2rwumuw7w5s" path="res://theme/ColorPicker.tres" id="4_de0pp"]
+[ext_resource type="Script" uid="uid://d1ycu4d1rlorq" path="res://scripts/Settings/SelectButtons.gd" id="6_fnld0"]
+
+[sub_resource type="Animation" id="Animation_erl3v"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WinSettings:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-312, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_de0pp"]
+resource_name = "WinIn"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WinSettings:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-312, 0), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_sqb1x"]
+resource_name = "WinOut"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WinSettings:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-312, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fnld0"]
+_data = {
+&"RESET": SubResource("Animation_erl3v"),
+&"WinIn": SubResource("Animation_de0pp"),
+&"WinOut": SubResource("Animation_sqb1x")
+}
 
 [node name="Settings" type="CanvasLayer" unique_id=2011587342]
 script = ExtResource("1_7fa11")
@@ -11,7 +68,7 @@ script = ExtResource("1_7fa11")
 layout_mode = 3
 anchors_preset = 9
 anchor_bottom = 1.0
-offset_right = 309.0
+offset_left = -312.0
 grow_vertical = 2
 
 [node name="BG" type="ColorRect" parent="WinSettings" unique_id=2009237491]
@@ -44,7 +101,7 @@ text = "loc_sett_Settings"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ScrollContainer" type="ScrollContainer" parent="WinSettings" unique_id=1917738553]
+[node name="Settings" type="VBoxContainer" parent="WinSettings" unique_id=1374146583]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -53,83 +110,114 @@ offset_top = 26.0
 offset_bottom = -31.0
 grow_horizontal = 2
 grow_vertical = 2
-horizontal_scroll_mode = 0
+theme_override_constants/separation = 0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="WinSettings/ScrollContainer" unique_id=1448045683]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-theme_override_constants/separation = 5
-
-[node name="Line" type="ColorRect" parent="WinSettings/ScrollContainer/VBoxContainer" unique_id=707085698]
+[node name="Line" type="ColorRect" parent="WinSettings/Settings" unique_id=707085698]
 custom_minimum_size = Vector2(0, 1)
 layout_mode = 2
 
-[node name="Language" type="VBoxContainer" parent="WinSettings/ScrollContainer/VBoxContainer" unique_id=318602651]
+[node name="SelectButtons" type="ScrollContainer" parent="WinSettings/Settings" unique_id=2016806392]
+custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
-theme_override_constants/separation = 5
-alignment = 1
+size_flags_vertical = 4
+horizontal_scroll_mode = 3
+vertical_scroll_mode = 0
+scroll_horizontal_by_default = true
+scroll_hint_mode = 1
+script = ExtResource("6_fnld0")
 
-[node name="Title" type="Label" parent="WinSettings/ScrollContainer/VBoxContainer/Language" unique_id=1385997074]
+[node name="HBoxContainer" type="HBoxContainer" parent="WinSettings/Settings/SelectButtons" unique_id=1803021345]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 1
+
+[node name="Language" type="Button" parent="WinSettings/Settings/SelectButtons/HBoxContainer" unique_id=1453048336]
+custom_minimum_size = Vector2(70, 30)
+layout_mode = 2
+theme = ExtResource("3_sqb1x")
+text = "loc_sett_Language"
+
+[node name="SettingsSnake" type="Button" parent="WinSettings/Settings/SelectButtons/HBoxContainer" unique_id=1676081591]
+custom_minimum_size = Vector2(120, 30)
+layout_mode = 2
+theme = ExtResource("3_sqb1x")
+text = "loc_sett_SnakeSettings"
+
+[node name="Line2" type="ColorRect" parent="WinSettings/Settings" unique_id=1872719797]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+
+[node name="Language" type="ScrollContainer" parent="WinSettings/Settings" unique_id=957704382]
+visible = false
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="WinSettings/Settings/Language" unique_id=1562691048]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Title" type="Label" parent="WinSettings/Settings/Language/VBoxContainer" unique_id=1385997074]
 layout_mode = 2
 theme = ExtResource("2_erl3v")
 theme_override_font_sizes/font_size = 15
 text = "loc_sett_Language"
 
-[node name="Buttons" type="HBoxContainer" parent="WinSettings/ScrollContainer/VBoxContainer/Language" unique_id=1078148293]
+[node name="Buttons" type="HBoxContainer" parent="WinSettings/Settings/Language/VBoxContainer" unique_id=1078148293]
 layout_mode = 2
 alignment = 1
 
-[node name="Rus" type="Button" parent="WinSettings/ScrollContainer/VBoxContainer/Language/Buttons" unique_id=1959890757]
+[node name="Rus" type="Button" parent="WinSettings/Settings/Language/VBoxContainer/Buttons" unique_id=1959890757]
 custom_minimum_size = Vector2(100, 30)
 layout_mode = 2
+theme = ExtResource("3_sqb1x")
 text = "loc_sett_Russian"
 
-[node name="Eng" type="Button" parent="WinSettings/ScrollContainer/VBoxContainer/Language/Buttons" unique_id=544648562]
+[node name="Eng" type="Button" parent="WinSettings/Settings/Language/VBoxContainer/Buttons" unique_id=544648562]
 custom_minimum_size = Vector2(100, 30)
 layout_mode = 2
+theme = ExtResource("3_sqb1x")
 text = "loc_sett_English"
 
-[node name="Line2" type="ColorRect" parent="WinSettings/ScrollContainer/VBoxContainer" unique_id=253736863]
+[node name="Lin" type="ColorRect" parent="WinSettings/Settings/Language/VBoxContainer" unique_id=1121591]
 custom_minimum_size = Vector2(0, 1)
 layout_mode = 2
 
-[node name="SnakeColor" type="VBoxContainer" parent="WinSettings/ScrollContainer/VBoxContainer" unique_id=936397321]
+[node name="SnakeSettings" type="ScrollContainer" parent="WinSettings/Settings" unique_id=390185761]
 layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="WinSettings/Settings/SnakeSettings" unique_id=1599232360]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SnakeColor" type="VBoxContainer" parent="WinSettings/Settings/SnakeSettings/VBoxContainer" unique_id=936397321]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
 script = ExtResource("2_d8pm5")
 
-[node name="Title" type="Label" parent="WinSettings/ScrollContainer/VBoxContainer/SnakeColor" unique_id=2139976421]
+[node name="Title" type="Label" parent="WinSettings/Settings/SnakeSettings/VBoxContainer/SnakeColor" unique_id=2139976421]
 layout_mode = 2
 theme = ExtResource("2_erl3v")
 theme_override_font_sizes/font_size = 15
 text = "loc_sett_SnakeColor"
 
-[node name="ColorPicker" type="ColorPicker" parent="WinSettings/ScrollContainer/VBoxContainer/SnakeColor" unique_id=1779796874]
+[node name="ColorPicker" type="ColorPicker" parent="WinSettings/Settings/SnakeSettings/VBoxContainer/SnakeColor" unique_id=1779796874]
 layout_mode = 2
-size_flags_horizontal = 4
 size_flags_vertical = 4
+theme = ExtResource("4_de0pp")
 edit_alpha = false
 edit_intensity = false
 sampler_visible = false
 color_modes_visible = false
 sliders_visible = false
-hex_visible = false
 presets_visible = false
 
-[node name="Line3" type="ColorRect" parent="WinSettings/ScrollContainer/VBoxContainer" unique_id=1016363764]
-custom_minimum_size = Vector2(0, 1)
-layout_mode = 2
-
-[node name="SnakeSettings" type="VBoxContainer" parent="WinSettings/ScrollContainer/VBoxContainer" unique_id=1944299254]
-layout_mode = 2
-
-[node name="Title" type="Label" parent="WinSettings/ScrollContainer/VBoxContainer/SnakeSettings" unique_id=1858338769]
-layout_mode = 2
-theme = ExtResource("2_erl3v")
-theme_override_font_sizes/font_size = 15
-text = "loc_sett_SnakeSettings"
-
-[node name="Line4" type="ColorRect" parent="WinSettings/ScrollContainer/VBoxContainer" unique_id=682507780]
+[node name="Line2" type="ColorRect" parent="WinSettings/Settings/SnakeSettings/VBoxContainer" unique_id=1841019928]
 custom_minimum_size = Vector2(0, 1)
 layout_mode = 2
 
@@ -143,4 +231,8 @@ anchor_bottom = 1.0
 offset_top = -31.0
 grow_horizontal = 2
 grow_vertical = 0
+theme = ExtResource("3_sqb1x")
 text = "loc_sett_Close"
+
+[node name="Anim" type="AnimationPlayer" parent="." unique_id=1904919286]
+libraries/ = SubResource("AnimationLibrary_fnld0")

@@ -1,0 +1,10 @@
+[gd_resource type="Theme" format=3 uid="uid://bp2rwumuw7w5s"]
+
+[ext_resource type="Texture2D" uid="uid://djt7dx8ds0w" path="res://sprites/PickerCursor.png" id="1_ockug"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sqb1x"]
+atlas = ExtResource("1_ockug")
+
+[resource]
+ColorPicker/icons/picker_cursor = SubResource("AtlasTexture_sqb1x")
+ColorPicker/icons/picker_cursor_bg = SubResource("AtlasTexture_sqb1x")

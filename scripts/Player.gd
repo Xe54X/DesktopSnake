@@ -24,6 +24,7 @@ const MAX_HISTORY: int = 1000
 const HISTORY_MIN_STEP: float = 0.5
 const SEGMENT_LENGTH: float = 8.0
 
+#============================================================================#
 var current_rotation_input: float = 0.0
 var base_z_index: int = 10
 var position_history: Array[Dictionary] = []
@@ -40,11 +41,8 @@ func _ready():
 	add_to_group("snake")
 	z_index = base_z_index + body_segment_count + 2
 	call_deferred("create_segments")
-	
 	if Global:
 		Global.window_focus_changed.connect(_on_window_focus_changed)
-		
-	# Загружаем сохраненный цвет (с задержкой, чтобы сегменты успели создаться)
 	await get_tree().process_frame
 	if Config:
 		set_snake_color(Config.load_snake_color())
@@ -74,7 +72,6 @@ func create_segments():
 	if tail_segment and is_instance_valid(tail_segment):
 		tail_segment.queue_free()
 	tail_segment = null
-	
 	position_history.clear()
 	var dir_back = -Vector2.RIGHT.rotated(rotation)
 	var total_len = SEGMENT_LENGTH * (body_segment_count + 1) + SEGMENT_LENGTH
@@ -86,28 +83,22 @@ func create_segments():
 			"rot": rotation
 		})
 	position_history.reverse()
-	
 	for i in range(body_segment_count):
 		var segment = body_scene.instantiate()
 		get_parent().add_child(segment)
 		segment.add_to_group("snake")
 		body_segments.append(segment)
-		
 		segment.position = position + dir_back * (SEGMENT_LENGTH * (i + 1))
 		segment.rotation = rotation
 		segment.z_index = base_z_index + (body_segment_count - 1 - i)
-	
 	tail_segment = tail_scene.instantiate()
 	get_parent().add_child(tail_segment)
 	tail_segment.add_to_group("snake")
 	tail_segment.position = position + dir_back * (SEGMENT_LENGTH * (body_segment_count + 1))
 	tail_segment.rotation = rotation
 	tail_segment.z_index = base_z_index - 1
-	
 	update_body_segments()
 	update_tail()
-	
-	# После создания сегментов применяем текущий цвет
 	set_snake_color(current_tint)
 
 #============================================================================#
