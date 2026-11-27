@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dhphkpthsglup"]
 
-[ext_resource type="PackedScene" uid="uid://btxa4xm37373d" path="res://Models/Player/HeadPlayer.tscn" id="1_qy2pg"]
+[ext_resource type="PackedScene" uid="uid://btxa4xm37373d" path="res://models/Player/HeadPlayer.tscn" id="1_k614v"]
 
 [node name="DesctopGame" type="Control" unique_id=1971256181]
 layout_mode = 3
@@ -10,7 +10,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="HeadPlayer" parent="." unique_id=1730415425 instance=ExtResource("1_qy2pg")]
+[node name="HeadPlayer" parent="." unique_id=1730415425 instance=ExtResource("1_k614v")]
 z_index = 1
-position = Vector2(1014, 376)
+position = Vector2(431, 274)
 auto_rotate_speed = 3.0

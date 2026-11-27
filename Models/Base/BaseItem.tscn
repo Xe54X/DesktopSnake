@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://pi6iwdij6uia"]
 
-[ext_resource type="Script" uid="uid://ellr4giyv0h8" path="res://Script/BaseScript/BaseItem.gd" id="1_ox86p"]
+[ext_resource type="Script" uid="uid://ellr4giyv0h8" path="res://scripts/BaseScript/BaseItem.gd" id="1_ox86p"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0dg4h"]
 size = Vector2(16, 16)

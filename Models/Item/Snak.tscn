@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ukwxj6qtdker"]
 
-[ext_resource type="PackedScene" uid="uid://pi6iwdij6uia" path="res://Models/Base/BaseItem.tscn" id="1_sxarh"]
-[ext_resource type="Texture2D" uid="uid://dihoxgbsyrhdf" path="res://Sptire/Item/Snak.png" id="2_8n1oq"]
+[ext_resource type="PackedScene" uid="uid://pi6iwdij6uia" path="res://models/Base/BaseItem.tscn" id="1_sxarh"]
+[ext_resource type="Texture2D" uid="uid://dihoxgbsyrhdf" path="res://sprites/Item/Snak.png" id="2_8n1oq"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gsp3e"]
 atlas = ExtResource("2_8n1oq")

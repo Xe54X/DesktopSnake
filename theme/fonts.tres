@@ -1,0 +1,7 @@
+[gd_resource type="Theme" format=3 uid="uid://crwjpa224yen6"]
+
+[ext_resource type="FontFile" uid="uid://berxm100ii7ai" path="res://fonts/ShovelKnightFont2_0.ttf" id="1_lpgbj"]
+
+[resource]
+Label/constants/outline_size = 5
+Label/fonts/font = ExtResource("1_lpgbj")

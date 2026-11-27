@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://cq3p3qddnosg4"]
 
-[ext_resource type="Texture2D" uid="uid://byhsya5217c5o" path="res://Sptire/Player/Player.png" id="1_p1h1x"]
+[ext_resource type="Texture2D" uid="uid://byhsya5217c5o" path="res://sprites/Player/Player.png" id="1_iawhq"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0ii80"]
-atlas = ExtResource("1_p1h1x")
+atlas = ExtResource("1_iawhq")
 region = Rect2(16, 0, 16, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_efhv0"]

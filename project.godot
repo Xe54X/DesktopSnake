@@ -20,6 +20,7 @@ config/icon="uid://cksuhhckxhtul"
 
 Global="*uid://ggx0salk1gvr"
 Tray="*uid://bpwxrhplqmhpk"
+Config="*uid://dm2m8c3nbrfu1"
 
 [display]
 
@@ -40,10 +41,14 @@ enabled=PackedStringArray("res://addons/windows_mouse_passthrough/plugin.cfg")
 [file_customization]
 
 folder_colors={
-"res://Models/": "pink",
-"res://Scenes/": "orange",
-"res://Script/": "purple",
-"res://Sptire/": "green"
+"res://fonts/": "green",
+"res://localizations/": "green",
+"res://models/": "yellow",
+"res://scenes/": "orange",
+"res://scripts/": "purple",
+"res://sprites/": "green",
+"res://theme/": "green",
+"res://windows/": "yellow"
 }
 
 [input]
@@ -68,6 +73,10 @@ Rotate={
 "events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":82,"key_label":0,"unicode":114,"location":0,"echo":false,"script":null)
 ]
 }
+
+[internationalization]
+
+locale/translations=PackedStringArray("res://localizations/localizations.en.translation", "res://localizations/localizations.ru.translation")
 
 [layer_names]
 

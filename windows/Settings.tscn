@@ -1,0 +1,146 @@
+[gd_scene format=3 uid="uid://cm20a5ywhjy44"]
+
+[ext_resource type="Script" uid="uid://qv86jg78tbev" path="res://scripts/Windows/Settings.gd" id="1_7fa11"]
+[ext_resource type="Script" uid="uid://3ygbw3nvbo5g" path="res://scripts/Color/SnakeColor.gd" id="2_d8pm5"]
+[ext_resource type="Theme" uid="uid://crwjpa224yen6" path="res://theme/fonts.tres" id="2_erl3v"]
+
+[node name="Settings" type="CanvasLayer" unique_id=2011587342]
+script = ExtResource("1_7fa11")
+
+[node name="WinSettings" type="Control" parent="." unique_id=36455110]
+layout_mode = 3
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 309.0
+grow_vertical = 2
+
+[node name="BG" type="ColorRect" parent="WinSettings" unique_id=2009237491]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.47007585, 0.47007585, 0.47007585, 1)
+
+[node name="TitleBG" type="ColorRect" parent="WinSettings" unique_id=1167283723]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 26.0
+grow_horizontal = 2
+color = Color(0.17641911, 0.17641908, 0.17641908, 1)
+
+[node name="Label" type="Label" parent="WinSettings/TitleBG" unique_id=128111961]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_erl3v")
+theme_override_font_sizes/font_size = 25
+text = "loc_sett_Settings"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="WinSettings" unique_id=1917738553]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 26.0
+offset_bottom = -31.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="WinSettings/ScrollContainer" unique_id=1448045683]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 5
+
+[node name="Line" type="ColorRect" parent="WinSettings/ScrollContainer/VBoxContainer" unique_id=707085698]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+
+[node name="Language" type="VBoxContainer" parent="WinSettings/ScrollContainer/VBoxContainer" unique_id=318602651]
+layout_mode = 2
+theme_override_constants/separation = 5
+alignment = 1
+
+[node name="Title" type="Label" parent="WinSettings/ScrollContainer/VBoxContainer/Language" unique_id=1385997074]
+layout_mode = 2
+theme = ExtResource("2_erl3v")
+theme_override_font_sizes/font_size = 15
+text = "loc_sett_Language"
+
+[node name="Buttons" type="HBoxContainer" parent="WinSettings/ScrollContainer/VBoxContainer/Language" unique_id=1078148293]
+layout_mode = 2
+alignment = 1
+
+[node name="Rus" type="Button" parent="WinSettings/ScrollContainer/VBoxContainer/Language/Buttons" unique_id=1959890757]
+custom_minimum_size = Vector2(100, 30)
+layout_mode = 2
+text = "loc_sett_Russian"
+
+[node name="Eng" type="Button" parent="WinSettings/ScrollContainer/VBoxContainer/Language/Buttons" unique_id=544648562]
+custom_minimum_size = Vector2(100, 30)
+layout_mode = 2
+text = "loc_sett_English"
+
+[node name="Line2" type="ColorRect" parent="WinSettings/ScrollContainer/VBoxContainer" unique_id=253736863]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+
+[node name="SnakeColor" type="VBoxContainer" parent="WinSettings/ScrollContainer/VBoxContainer" unique_id=936397321]
+layout_mode = 2
+script = ExtResource("2_d8pm5")
+
+[node name="Title" type="Label" parent="WinSettings/ScrollContainer/VBoxContainer/SnakeColor" unique_id=2139976421]
+layout_mode = 2
+theme = ExtResource("2_erl3v")
+theme_override_font_sizes/font_size = 15
+text = "loc_sett_SnakeColor"
+
+[node name="ColorPicker" type="ColorPicker" parent="WinSettings/ScrollContainer/VBoxContainer/SnakeColor" unique_id=1779796874]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+edit_alpha = false
+edit_intensity = false
+sampler_visible = false
+color_modes_visible = false
+sliders_visible = false
+hex_visible = false
+presets_visible = false
+
+[node name="Line3" type="ColorRect" parent="WinSettings/ScrollContainer/VBoxContainer" unique_id=1016363764]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+
+[node name="SnakeSettings" type="VBoxContainer" parent="WinSettings/ScrollContainer/VBoxContainer" unique_id=1944299254]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="WinSettings/ScrollContainer/VBoxContainer/SnakeSettings" unique_id=1858338769]
+layout_mode = 2
+theme = ExtResource("2_erl3v")
+theme_override_font_sizes/font_size = 15
+text = "loc_sett_SnakeSettings"
+
+[node name="Line4" type="ColorRect" parent="WinSettings/ScrollContainer/VBoxContainer" unique_id=682507780]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+
+[node name="CloseWin" type="Button" parent="WinSettings" unique_id=74109336]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -31.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "loc_sett_Close"

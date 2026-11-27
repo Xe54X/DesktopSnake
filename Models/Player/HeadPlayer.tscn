@@ -1,17 +1,18 @@
 [gd_scene format=3 uid="uid://btxa4xm37373d"]
 
-[ext_resource type="Script" uid="uid://tuo6lr6vfs14" path="res://Script/BaseScript/BasePlayer.gd" id="1_aygfe"]
-[ext_resource type="PackedScene" uid="uid://cq3p3qddnosg4" path="res://Models/Player/BodyPlayer.tscn" id="2_euwwb"]
-[ext_resource type="Texture2D" uid="uid://byhsya5217c5o" path="res://Sptire/Player/Player.png" id="2_metdf"]
-[ext_resource type="PackedScene" uid="uid://362801vdr8au" path="res://Models/Player/TailPlayer.tscn" id="3_f2bs0"]
-[ext_resource type="Script" uid="uid://241d5odf2onk" path="res://Script/Windows/TraySettings.gd" id="6_euwwb"]
+[ext_resource type="Script" uid="uid://tuo6lr6vfs14" path="res://scripts/Player.gd" id="1_fyk10"]
+[ext_resource type="PackedScene" uid="uid://cq3p3qddnosg4" path="res://models/Player/BodyPlayer.tscn" id="2_bt0u3"]
+[ext_resource type="PackedScene" uid="uid://362801vdr8au" path="res://models/Player/TailPlayer.tscn" id="3_o4t61"]
+[ext_resource type="Texture2D" uid="uid://byhsya5217c5o" path="res://sprites/Player/Player.png" id="4_ufk62"]
+[ext_resource type="Script" uid="uid://241d5odf2onk" path="res://scripts/Windows/TraySettings.gd" id="5_2kb35"]
+[ext_resource type="PackedScene" uid="uid://cm20a5ywhjy44" path="res://windows/Settings.tscn" id="6_bt0u3"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0ii80"]
-atlas = ExtResource("2_metdf")
+atlas = ExtResource("4_ufk62")
 region = Rect2(32, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ynehs"]
-atlas = ExtResource("2_metdf")
+atlas = ExtResource("4_ufk62")
 region = Rect2(48, 0, 16, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kij18"]
@@ -20,10 +21,10 @@ size = Vector2(10, 14)
 [node name="HeadPlayer" type="CharacterBody2D" unique_id=1730415425]
 collision_layer = 3
 collision_mask = 3
-script = ExtResource("1_aygfe")
+script = ExtResource("1_fyk10")
 body_segment_count = 20
-body_scene = ExtResource("2_euwwb")
-tail_scene = ExtResource("3_f2bs0")
+body_scene = ExtResource("2_bt0u3")
+tail_scene = ExtResource("3_o4t61")
 move_left = &"MoveLeft"
 move_right = &"MoveRight"
 rotate_action = &"Rotate"
@@ -41,4 +42,6 @@ shape = SubResource("RectangleShape2D_kij18")
 [node name="Windows" type="Node" parent="." unique_id=18117839]
 
 [node name="TraySettings" type="Node2D" parent="Windows" unique_id=2036920061]
-script = ExtResource("6_euwwb")
+script = ExtResource("5_2kb35")
+
+[node name="Settings" parent="Windows" unique_id=2011587342 instance=ExtResource("6_bt0u3")]
