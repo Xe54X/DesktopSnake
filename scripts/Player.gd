@@ -18,6 +18,7 @@ class_name Player
 @export_custom(PROPERTY_HINT_INPUT_NAME, "") var move_left: StringName = &""
 @export_custom(PROPERTY_HINT_INPUT_NAME, "") var move_right: StringName = &""
 @export_custom(PROPERTY_HINT_INPUT_NAME, "") var rotate_action: StringName = &""
+@export_custom(PROPERTY_HINT_INPUT_NAME, "") var reset_action: StringName = &"Reset"
 
 #============================================================================#
 const MAX_HISTORY: int = 1000
@@ -74,6 +75,20 @@ func _on_window_focus_changed(focused: bool) -> void:
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed(rotate_action):
 		manual_rotate_enabled = not manual_rotate_enabled
+	if event.is_action_pressed(reset_action):
+		reset_position()
+
+#============================================================================#
+## Сброс змейки в центр экрана
+func reset_position() -> void:
+	var screen_size = get_viewport().get_visible_rect().size
+	var center_pos = screen_size / 2.0
+	position = center_pos
+	rotation = 0.0
+	velocity = Vector2.ZERO
+	time_elapsed = 0.0
+	current_rotation_input = 0.0
+	create_segments()
 
 #============================================================================#
 func create_segments():
@@ -121,7 +136,7 @@ func _physics_process(delta: float) -> void:
 		if looping_type == "circle":
 			rotation += auto_rotate_speed * delta
 		elif looping_type == "eight":
-			time_elapsed += delta * auto_rotate_speed * 0.445
+			time_elapsed += delta * auto_rotate_speed * 0.444
 			var t = time_elapsed
 			var sin_t = sin(t)
 			var cos_t = cos(t)
@@ -212,8 +227,8 @@ func _on_snake_length_changed(new_length: int) -> void:
 	set_snake_length(new_length)
 
 #============================================================================#
-## Обработка изменения типа зацикленного движения
 func _on_looping_type_changed(new_type: String) -> void:
 	looping_type = new_type
 	time_elapsed = 0.0
+	
 #============================================================================#

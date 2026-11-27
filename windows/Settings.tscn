@@ -262,7 +262,7 @@ alignment = 1
 custom_minimum_size = Vector2(100, 30)
 layout_mode = 2
 theme = ExtResource("3_sqb1x")
-text = "Apply"
+text = "loc_sett_Apply"
 
 [node name="Line2" type="HSeparator" parent="WinSettings/Settings/SnakeSettings/VBoxContainer" unique_id=832286962]
 layout_mode = 2
