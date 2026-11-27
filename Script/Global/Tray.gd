@@ -7,7 +7,7 @@ var is_game_hidden: bool = false
 
 func _ready() -> void:
 	var icon_image = preload("res://Sptire/Icon/Tray.png").get_image()
-	NativeTray.init_tray("SSSnaks", icon_image)
+	NativeTray.init_tray("Desktop Snake", icon_image)
 	
 	NativeTray.on_tray_left_clicked.connect(_on_tray_clicked)
 	get_window().close_requested.connect(_on_window_close_requested)

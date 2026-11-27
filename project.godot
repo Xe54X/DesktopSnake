@@ -10,10 +10,10 @@ config_version=5
 
 [application]
 
-config/name="SSSnaks"
+config/name="Desktop Snake"
 run/main_scene="uid://dhphkpthsglup"
 config/features=PackedStringArray("4.7", "Forward Plus")
-boot_splash/stretch_mode=0
+boot_splash/image="uid://yitrtl45h2q2"
 config/icon="uid://cksuhhckxhtul"
 
 [autoload]

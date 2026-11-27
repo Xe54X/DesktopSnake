@@ -1,7 +1,5 @@
 extends Node2D # или Node, или Control — зависит от типа вашего корневого узла
 
-# Ссылка на узел настроек. 
-# Путь взят со скриншота: HeadPlayer -> Windows -> Settings
 @onready var settings_node = $"../Settings"
 
 func _ready() -> void:
