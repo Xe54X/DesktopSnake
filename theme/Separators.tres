@@ -1,0 +1,16 @@
+[gd_resource type="Theme" format=3 uid="uid://bkrcm0yfvr0ju"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_0e3oj"]
+color = Color(1, 1, 1, 1)
+grow_begin = 0.0
+grow_end = 0.0
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_coumj"]
+color = Color(1, 1, 1, 1)
+grow_begin = 0.0
+grow_end = 0.0
+vertical = true
+
+[resource]
+HSeparator/styles/separator = SubResource("StyleBoxLine_0e3oj")
+VSeparator/styles/separator = SubResource("StyleBoxLine_coumj")

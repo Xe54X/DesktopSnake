@@ -1,4 +1,4 @@
-extends Node2D
+extends Node
 
 #============================================================================#
 @onready var settings_node = $"../Settings"
@@ -12,7 +12,5 @@ func _ready() -> void:
 func _on_open_settings() -> void:
 	if settings_node:
 		settings_node.open_settings()
-	else:
-		print("ОШИБКА: Узел Settings не найден")
 
 #============================================================================#

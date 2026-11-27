@@ -41,7 +41,9 @@ shape = SubResource("RectangleShape2D_kij18")
 
 [node name="Windows" type="Node" parent="." unique_id=18117839]
 
-[node name="TraySettings" type="Node2D" parent="Windows" unique_id=2036920061]
+[node name="TraySettings" type="Node" parent="Windows" unique_id=1549568888]
 script = ExtResource("5_2kb35")
 
 [node name="Settings" parent="Windows" unique_id=2011587342 instance=ExtResource("6_bt0u3")]
+
+[editable path="Windows/Settings"]

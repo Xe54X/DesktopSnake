@@ -51,6 +51,5 @@ func _update_mouse_passthrough() -> void:
 		var passthrough = Engine.get_singleton("MousePassthrough")
 		passthrough.set_passthrough(
 			get_window().get_window_id(),
-			not win_settings.visible
-		)
+			not win_settings.visible)
 #============================================================================#

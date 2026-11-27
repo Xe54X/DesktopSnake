@@ -1,11 +1,28 @@
 [gd_scene format=3 uid="uid://cm20a5ywhjy44"]
 
 [ext_resource type="Script" uid="uid://qv86jg78tbev" path="res://scripts/Windows/Settings.gd" id="1_7fa11"]
-[ext_resource type="Script" uid="uid://3ygbw3nvbo5g" path="res://scripts/Color/SnakeColor.gd" id="2_d8pm5"]
-[ext_resource type="Theme" uid="uid://crwjpa224yen6" path="res://theme/Fonts.tres" id="2_erl3v"]
+[ext_resource type="Script" uid="uid://3ygbw3nvbo5g" path="res://scripts/Settings/SnakeColor.gd" id="2_d8pm5"]
+[ext_resource type="Theme" uid="uid://crwjpa224yen6" path="res://theme/Text.tres" id="2_erl3v"]
+[ext_resource type="Theme" uid="uid://bkrcm0yfvr0ju" path="res://theme/Separators.tres" id="3_ms6wq"]
 [ext_resource type="Theme" uid="uid://bfpokvk108bme" path="res://theme/Buttons.tres" id="3_sqb1x"]
 [ext_resource type="Theme" uid="uid://bp2rwumuw7w5s" path="res://theme/ColorPicker.tres" id="4_de0pp"]
 [ext_resource type="Script" uid="uid://d1ycu4d1rlorq" path="res://scripts/Settings/SelectButtons.gd" id="6_fnld0"]
+[ext_resource type="Script" uid="uid://dlf2krd57bht2" path="res://scripts/Settings/SnakeLength.gd" id="8_cqs4m"]
+[ext_resource type="FontFile" uid="uid://berxm100ii7ai" path="res://fonts/ShovelKnightFont2_0.ttf" id="9_5pqj7"]
+[ext_resource type="Script" uid="uid://be8qsegcyt6ov" path="res://scripts/Settings/LoopingType.gd" id="10_dqgbe"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dqgbe"]
+bg_color = Color(0.15127608, 0.15127608, 0.15127605, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Theme" id="Theme_v8wic"]
+LineEdit/fonts/font = ExtResource("9_5pqj7")
+LineEdit/styles/focus = SubResource("StyleBoxFlat_dqgbe")
+LineEdit/styles/normal = SubResource("StyleBoxFlat_dqgbe")
 
 [sub_resource type="Animation" id="Animation_erl3v"]
 length = 0.001
@@ -112,9 +129,9 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 0
 
-[node name="Line" type="ColorRect" parent="WinSettings/Settings" unique_id=707085698]
-custom_minimum_size = Vector2(0, 1)
+[node name="Line" type="HSeparator" parent="WinSettings/Settings" unique_id=313387174]
 layout_mode = 2
+theme = ExtResource("3_ms6wq")
 
 [node name="SelectButtons" type="ScrollContainer" parent="WinSettings/Settings" unique_id=2016806392]
 custom_minimum_size = Vector2(0, 30)
@@ -145,9 +162,9 @@ layout_mode = 2
 theme = ExtResource("3_sqb1x")
 text = "loc_sett_SnakeSettings"
 
-[node name="Line2" type="ColorRect" parent="WinSettings/Settings" unique_id=1872719797]
-custom_minimum_size = Vector2(0, 1)
+[node name="Line2" type="HSeparator" parent="WinSettings/Settings" unique_id=1293979442]
 layout_mode = 2
+theme = ExtResource("3_ms6wq")
 
 [node name="Language" type="ScrollContainer" parent="WinSettings/Settings" unique_id=957704382]
 visible = false
@@ -217,9 +234,68 @@ color_modes_visible = false
 sliders_visible = false
 presets_visible = false
 
-[node name="Line2" type="ColorRect" parent="WinSettings/Settings/SnakeSettings/VBoxContainer" unique_id=1841019928]
-custom_minimum_size = Vector2(0, 1)
+[node name="Line" type="HSeparator" parent="WinSettings/Settings/SnakeSettings/VBoxContainer" unique_id=226391018]
 layout_mode = 2
+theme = ExtResource("3_ms6wq")
+
+[node name="SnakeLength" type="VBoxContainer" parent="WinSettings/Settings/SnakeSettings/VBoxContainer" unique_id=1705793320]
+layout_mode = 2
+script = ExtResource("8_cqs4m")
+
+[node name="Title" type="Label" parent="WinSettings/Settings/SnakeSettings/VBoxContainer/SnakeLength" unique_id=1587821160]
+layout_mode = 2
+theme = ExtResource("2_erl3v")
+text = "loc_sett_SnakeLength"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="WinSettings/Settings/SnakeSettings/VBoxContainer/SnakeLength" unique_id=1453248530]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+alignment = 1
+
+[node name="Edit" type="LineEdit" parent="WinSettings/Settings/SnakeSettings/VBoxContainer/SnakeLength/HBoxContainer" unique_id=1750375412]
+custom_minimum_size = Vector2(80, 30)
+layout_mode = 2
+theme = SubResource("Theme_v8wic")
+alignment = 1
+
+[node name="Apply" type="Button" parent="WinSettings/Settings/SnakeSettings/VBoxContainer/SnakeLength/HBoxContainer" unique_id=961282918]
+custom_minimum_size = Vector2(100, 30)
+layout_mode = 2
+theme = ExtResource("3_sqb1x")
+text = "Apply"
+
+[node name="Line2" type="HSeparator" parent="WinSettings/Settings/SnakeSettings/VBoxContainer" unique_id=832286962]
+layout_mode = 2
+theme = ExtResource("3_ms6wq")
+
+[node name="LoopingType" type="VBoxContainer" parent="WinSettings/Settings/SnakeSettings/VBoxContainer" unique_id=1733994627]
+layout_mode = 2
+script = ExtResource("10_dqgbe")
+
+[node name="Tile" type="Label" parent="WinSettings/Settings/SnakeSettings/VBoxContainer/LoopingType" unique_id=761549223]
+layout_mode = 2
+theme = ExtResource("2_erl3v")
+text = "loc_sett_LoopingType"
+
+[node name="Buttons" type="HBoxContainer" parent="WinSettings/Settings/SnakeSettings/VBoxContainer/LoopingType" unique_id=1647232321]
+layout_mode = 2
+alignment = 1
+
+[node name="Circle" type="Button" parent="WinSettings/Settings/SnakeSettings/VBoxContainer/LoopingType/Buttons" unique_id=2037232606]
+custom_minimum_size = Vector2(80, 30)
+layout_mode = 2
+theme = ExtResource("3_sqb1x")
+text = "loc_sett_Circle"
+
+[node name="Eight" type="Button" parent="WinSettings/Settings/SnakeSettings/VBoxContainer/LoopingType/Buttons" unique_id=917129698]
+custom_minimum_size = Vector2(80, 30)
+layout_mode = 2
+theme = ExtResource("3_sqb1x")
+text = "loc_sett_Eight"
+
+[node name="Line3" type="HSeparator" parent="WinSettings/Settings/SnakeSettings/VBoxContainer" unique_id=892385647]
+layout_mode = 2
+theme = ExtResource("3_ms6wq")
 
 [node name="CloseWin" type="Button" parent="WinSettings" unique_id=74109336]
 custom_minimum_size = Vector2(0, 30)

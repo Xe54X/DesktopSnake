@@ -34,12 +34,24 @@ var is_head_colliding: bool = false
 var current_tint: Color = Color.WHITE
 var is_window_focused: bool = true
 var manual_rotate_enabled: bool = false
+var looping_type: String = "circle"
+var time_elapsed: float = 0.0
+
+#============================================================================#
+@onready var snake_length_ui = $Windows/Settings/WinSettings/Settings/SnakeSettings/VBoxContainer/SnakeLength
+@onready var looping_type_ui = $Windows/Settings/WinSettings/Settings/SnakeSettings/VBoxContainer/LoopingType
 
 #============================================================================#
 func _ready():
 	add_to_group("player")
 	add_to_group("snake")
+	body_segment_count = Config.load_snake_length()
+	looping_type = Config.load_looping_type()
 	z_index = base_z_index + body_segment_count + 2
+	if snake_length_ui:
+		snake_length_ui.snake_length_changed.connect(_on_snake_length_changed)
+	if looping_type_ui:
+		looping_type_ui.looping_type_changed.connect(_on_looping_type_changed)
 	call_deferred("create_segments")
 	if Global:
 		Global.window_focus_changed.connect(_on_window_focus_changed)
@@ -106,7 +118,21 @@ func _physics_process(delta: float) -> void:
 	var force_rotate: bool = not is_window_focused or manual_rotate_enabled
 	if force_rotate:
 		current_rotation_input = 0.0
-		rotation += auto_rotate_speed * delta
+		if looping_type == "circle":
+			rotation += auto_rotate_speed * delta
+		elif looping_type == "eight":
+			time_elapsed += delta * auto_rotate_speed * 0.445
+			var t = time_elapsed
+			var sin_t = sin(t)
+			var cos_t = cos(t)
+			var sin2_t = sin_t * sin_t
+			var denominator = 1.0 + sin2_t
+			var dx_dt = (-sin_t * denominator - cos_t * 2.0 * sin_t * cos_t) / (denominator * denominator)
+			var dy_dt = ((cos_t * cos_t - sin2_t) * denominator - sin_t * cos_t * 2.0 * sin_t * cos_t) / (denominator * denominator)
+			var target_angle = atan2(dy_dt, dx_dt)
+			var angle_diff = wrapf(target_angle - rotation, -PI, PI)
+			var max_rotation_step = auto_rotate_speed * delta
+			rotation += clamp(angle_diff, -max_rotation_step, max_rotation_step)
 	else:
 		var target_input: float = Input.get_axis(move_left, move_right)
 		current_rotation_input = move_toward(current_rotation_input, target_input, rotation_acceleration * delta)
@@ -173,4 +199,21 @@ func set_snake_color(new_color: Color) -> void:
 			if child is Sprite2D and child.name != "Eye":
 				child.modulate = new_color
 
+#============================================================================#
+func set_snake_length(new_length: int) -> void:
+	body_segment_count = new_length
+	z_index = base_z_index + body_segment_count + 2
+	create_segments()
+
+func get_snake_length() -> int:
+	return body_segment_count
+
+func _on_snake_length_changed(new_length: int) -> void:
+	set_snake_length(new_length)
+
+#============================================================================#
+## Обработка изменения типа зацикленного движения
+func _on_looping_type_changed(new_type: String) -> void:
+	looping_type = new_type
+	time_elapsed = 0.0
 #============================================================================#

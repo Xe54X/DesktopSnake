@@ -25,4 +25,22 @@ func save_language(locale: String) -> void:
 
 func load_language() -> String:
 	return config.get_value("settings", "language", "en")
+	
+#============================================================================#
+## Сохранение/Загрузка длины змейки
+func save_snake_length(new_length: int) -> void:
+	config.set_value("player", "snake_length", new_length)
+	config.save(CONFIG_PATH)
+
+func load_snake_length() -> int:
+	return config.get_value("player", "snake_length", 5)
+
+#============================================================================#
+## Сохранение/Загрузка типа зацикленного движения
+func save_looping_type(looping_type: String) -> void:
+	config.set_value("player", "looping_type", looping_type)
+	config.save(CONFIG_PATH)
+
+func load_looping_type() -> String:
+	return config.get_value("player", "looping_type", "circle")
 #============================================================================#

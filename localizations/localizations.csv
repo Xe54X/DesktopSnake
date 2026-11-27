@@ -7,5 +7,10 @@ loc_sett_Language,Language,Язык
 loc_sett_Russian,Russian,Русский
 loc_sett_English,English,Ангийский
 loc_sett_SnakeColor,Snake color,Цвет змеи
-loc_sett_SnakeSettings,Snake Settings,Нстройки змеи
+loc_sett_SnakeSettings,Snake settings,Нстройки змеи
 loc_sett_Close,Close,Закрыть
+loc_sett_SnakeLength,Snake length,Длина змеи
+loc_sett_Apply,Apply,Применить
+loc_sett_LoopingType,Looping type,Тип зацикливания
+loc_sett_Circle,Circle,Круг
+loc_sett_Eight,Eight,Восьмерка
